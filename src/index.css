@@ -1,0 +1,211 @@
+/**
+ * File: src/index.css
+ * Responsibility: Global styles and Tailwind CSS v4 entrypoint for FutureProof AI.
+ * Dependencies: Tailwind CSS imported through the Vite plugin.
+ * Business logic: Defines baseline rendering, focus visibility, and typography smoothing for the whole app.
+ * Potential improvements: Move design tokens into a shared package if multiple apps consume this UI system.
+ */
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--app-bg, #020617);
+}
+
+[data-theme="dark"] {
+  --app-bg: #020617;
+  --app-radial-a: rgba(34, 211, 238, 0.16);
+  --app-radial-b: rgba(99, 102, 241, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  --glass-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.13), rgba(99, 102, 241, 0.12));
+  --glass-border: rgba(103, 232, 249, 0.22);
+  --nav-bg: rgba(2, 6, 23, 0.72);
+  --input-bg: #ffffff;
+  --input-text: #0f172a;
+  --input-border: #cbd5e1;
+  --inner-bg: rgba(255, 255, 255, 0.035);
+  --ring-track: rgba(226, 232, 240, 0.22);
+  --skeleton-bg: rgba(255, 255, 255, 0.1);
+  --button-secondary-bg: rgba(255, 255, 255, 0.1);
+  --button-secondary-text: #ffffff;
+  --button-secondary-border: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="light"] {
+  --app-bg: #f7f5f0;
+  --app-radial-a: rgba(20, 184, 166, 0.12);
+  --app-radial-b: rgba(49, 46, 129, 0.09);
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(120, 113, 108, 0.22);
+  --card-shadow: 0 26px 70px rgba(31, 41, 55, 0.095);
+  --glass-bg: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(15, 118, 110, 0.9));
+  --glass-border: rgba(255, 255, 255, 0.34);
+  --nav-bg: rgba(250, 250, 249, 0.84);
+  --input-bg: #ffffff;
+  --input-text: #111827;
+  --input-border: #d6d3d1;
+  --inner-bg: rgba(31, 41, 55, 0.035);
+  --ring-track: #e7e5e4;
+  --skeleton-bg: rgba(31, 41, 55, 0.075);
+  --button-primary-bg: #111827;
+  --button-primary-text: #ffffff;
+  --button-primary-hover: #1f2937;
+  --button-secondary-bg: rgba(255, 255, 255, 0.76);
+  --button-secondary-text: #111827;
+  --button-secondary-border: rgba(120, 113, 108, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--app-bg, #020617);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(34, 211, 238, 0.75);
+  outline-offset: 3px;
+}
+
+.theme-app {
+  background:
+    radial-gradient(circle at top left, var(--app-radial-a), transparent 34rem),
+    radial-gradient(circle at 82% 18%, var(--app-radial-b), transparent 30rem),
+    var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.theme-nav {
+  background: var(--nav-bg);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+}
+
+.theme-card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
+  backdrop-filter: blur(18px);
+}
+
+[data-theme="light"] .theme-card {
+  outline: 1px solid rgba(255, 255, 255, 0.64);
+}
+
+.theme-glass {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--card-shadow);
+  color: #ffffff;
+  backdrop-filter: blur(18px);
+}
+
+.theme-inner-card {
+  background: var(--inner-bg);
+  border-color: var(--card-border);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-muted {
+  color: var(--text-secondary);
+}
+
+.theme-subtle {
+  color: var(--text-muted);
+}
+
+.theme-note {
+  color: var(--text-secondary);
+}
+
+.control-centre-heading {
+  color: #e0f2fe;
+  letter-spacing: 0.22em;
+  text-shadow: 0 10px 30px rgba(14, 165, 233, 0.22);
+}
+
+[data-theme="light"] .control-centre-heading {
+  color: #172554;
+  text-shadow: 0 10px 28px rgba(23, 37, 84, 0.14);
+}
+
+.theme-input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+.theme-skeleton {
+  background: var(--skeleton-bg);
+}
+
+.button-secondary {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  box-shadow: inset 0 0 0 1px var(--button-secondary-border);
+}
+
+.button-secondary:hover {
+  filter: brightness(1.04);
+}
+
+.button-primary {
+  background: var(--button-primary-bg, #67e8f9);
+  color: var(--button-primary-text, #020617);
+}
+
+.button-primary:hover {
+  background: var(--button-primary-hover, #a5f3fc);
+}
+
+[data-theme="light"] .text-cyan-500 {
+  color: #0f766e;
+}
+
+[data-theme="light"] .bg-cyan-300\/10 {
+  background-color: rgba(15, 118, 110, 0.09);
+}
+
+.button-ghost {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.button-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

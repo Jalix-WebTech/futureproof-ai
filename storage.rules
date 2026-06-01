@@ -1,0 +1,21 @@
+// File: storage.rules
+// Responsibility: Starter Firebase Storage security rules for resume uploads.
+// Dependencies: Firebase Authentication.
+// Business logic: Users can only access files under their own folder, with file size and content type limits.
+// Potential improvements: Add malware scanning, signed URLs, retention policies, and Cloud Function processing.
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /resumes/{userId}/{fileName} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|application/msword|application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
