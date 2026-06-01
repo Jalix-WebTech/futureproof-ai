@@ -111,19 +111,19 @@ export default function App() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-4xl"
           >
-            <p className="mb-5 text-sm font-medium uppercase tracking-[0.32em] text-cyan-200">AI career intelligence platform</p>
+            <p className="mb-5 text-sm font-medium uppercase tracking-[0.32em] text-cyan-200">AI career intelligence System</p>
             <h1 className="text-6xl font-semibold tracking-[-0.08em] text-white sm:text-8xl lg:text-9xl">
               FutureProof AI
             </h1>
             <h2 className="mt-6 max-w-2xl text-2xl font-medium tracking-tight text-slate-100 sm:text-4xl">
-              Turn AI job disruption into a personalized career operating system.
+              Turn AI disruption into a clear career advantage.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
-              Onboard your profile, generate a career risk analysis, visualize skill gaps, receive action cards, and explore your 1, 3, 5, and 10 year future career timeline.
+              FutureProof AI helps you understand how AI is reshaping your job — and gives you a step-by-step system to stay ahead. 
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button onClick={() => document.getElementById("onboarding")?.scrollIntoView({ behavior: "smooth" })}>
-                Generate my career dashboard
+                Generate my career intelligence dashboard
               </Button>
               <Button variant="ghost" onClick={() => document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" })}>
                 View 3-minute demo flow
@@ -159,7 +159,7 @@ export default function App() {
                 <h2 className="theme-text mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Onboarding to profile context</h2>
               </div>
               <p className="theme-muted text-lg leading-8">
-                This replaces the weak input-to-output pattern with a product journey: profile context first, then AI analysis, dashboard, action plan, and shareable report.
+                You'll get Career risk analysis, Skill gap detection, Action-based, learning roadmap, 1, 3, 5, and 10-year career simulation.
               </p>
             </div>
             <AssessmentForm onReportGenerated={handleReportGenerated} onGenerationStateChange={setIsGenerating} />
@@ -190,7 +190,7 @@ export default function App() {
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cyan-500">Step 5</p>
                 <h2 className="theme-text mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Resume readiness layer</h2>
                 <p className="theme-muted mt-5 text-lg leading-8">
-                  The resume analyzer turns the dashboard into a hiring-readiness product. It connects profile context to ATS guidance and practical resume improvements.
+                  This resume analyzer turns the dashboard into a hiring-readiness product. It connects profile context to ATS guidance and practical resume improvements.
                 </p>
               </div>
               <ResumeAnalyzer latestInput={latestInput} />
